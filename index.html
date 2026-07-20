@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カインドツール | Kind Tool - ビジネスを加速させる最適な「手段」を</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark:    '#080e1a',
+                            navy:    '#0d1f3c',
+                            primary: '#1a3a6b',
+                            accent:  '#00c8e0',
+                            gold:    '#e2b96a',
+                            light:   '#f4f7fc',
+                            muted:   '#6b7a99'
+                        }
+                    },
+                    fontFamily: {
+                        sans:    ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+                        display: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-grid': "linear-gradient(rgba(0,200,224,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,200,224,0.04) 1px, transparent 1px)",
+                    },
+                    backgroundSize: {
+                        'hero-grid': '60px 60px',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%':      { transform: 'translateY(-16px)' },
+                        },
+                        'pulse-slow': {
+                            '0%, 100%': { opacity: '0.4' },
+                            '50%':      { opacity: '0.8' },
+                        },
+                        'spin-slow': {
+                            '0%':   { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' },
+                        },
+                        'bar-grow': {
+                            '0%':   { width: '0%' },
+                            '100%': { width: 'var(--bar-w)' },
+                        },
+                    },
+                    animation: {
+                        'float':      'float 6s ease-in-out infinite',
+                        'float-slow': 'float 9s ease-in-out infinite',
+                        'pulse-slow': 'pulse-slow 4s ease-in-out infinite',
+                        'spin-slow':  'spin-slow 24s linear infinite',
+                        'bar-grow':   'bar-grow 1.4s ease-out forwards',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Noto Sans JP + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ============================================================
+           BASE RESETS & UTILITIES
+        ============================================================ */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            background-color: #f4f7fc;
+            color: #080e1a;
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================================
+           SCROLL FADE-IN
+        ============================================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+           GRADIENT TEXT UTILITY
+        ============================================================ */
+        .gradient-text {
+            background: linear-gradient(135deg, #60c8ff 0%, #00c8e0 50%, #e2b96a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ============================================================
+           HERO BACKGROUND
+        ============================================================ */
+        .hero-bg {
+            background-color: #080e1a;
+            background-image:
+                linear-gradient(rgba(0,200,224,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,200,224,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* ============================================================
+           NOISE TEXTURE OVERLAY
+        ============================================================ */
+        .noise::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* ============================================================
+           GLOWING ORBS
+        ============================================================ */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        /* ============================================================
+           SERVICE CARD HOVER BORDER
+        ============================================================ */
+        .service-card {
+            position: relative;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s ease;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            padding: 1.5px;
+            background: linear-gradient(135deg, transparent 40%, rgba(0,200,224,0.5) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,200,224,0.08); }
+
+        /* ============================================================
+           STRENGTH ITEM HOVER
+        ============================================================ */
+        .strength-item {
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+        .strength-item:hover {
+            background: rgba(0,200,224,0.06);
+            transform: translateX(4px);
+        }
+
+        /* ============================================================
+           SECTION DIVIDER (DIAGONAL)
+        ============================================================ */
+        .diagonal-divider {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        .diagonal-divider-rev {
+            clip-path: polygon(0 0, 100% 15%, 100% 100%, 0 100%);
+        }
+
+        /* ============================================================
+           PROFILE TABLE
+        ============================================================ */
+        .profile-row {
+            transition: background 0.2s ease;
+        }
+        .profile-row:hover {
+            background: rgba(0,200,224,0.03);
+        }
+
+        /* ============================================================
+           ANIMATED PROGRESS BAR
+        ============================================================ */
+        .bar-animated {
+            width: 0%;
+            transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .bar-animated.bar-visible {
+            width: var(--bar-w);
+        }
+
+        /* ============================================================
+           CUSTOM SCROLLBAR
+        ============================================================ */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #080e1a; }
+        ::-webkit-scrollbar-thumb { background: #1a3a6b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00c8e0; }
+
+        /* ============================================================
+           MOBILE MENU TRANSITION
+        ============================================================ */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #mobile-menu.open {
+            max-height: 320px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================================================================
+     HEADER NAVIGATION
+================================================================ -->
+<header id="main-header"
+        class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
+        style="background: rgba(8,14,26,0); border-bottom: 1px solid transparent;">
+
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform"
+                 style="background: linear-gradient(135deg, #1a3a6b 0%, #00c8e0 100%);">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+            </div>
+            <div class="leading-none">
+                <span class="block text-lg font-bold tracking-wider text-white group-hover:text-brand-accent transition-colors">カインドツール</span>
+                <span class="block text-[9px] tracking-[0.2em] uppercase font-semibold" style="color: rgba(0,200,224,0.7);">Kind Tool</span>
+            </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8">
+            <a href="#about"     class="text-sm font-medium text-slate-300 hover:text-brand-accent transition-colors">私たちについて</a>
+            <a href="#services"  class="text-sm font-medium text-slate-300 hover:text-brand-accent transition-colors">事業内容</a>
+            <a href="#strengths" class="text-sm font-medium text-slate-300 hover:text-brand-accent transition-colors">強み・特徴</a>
+            <a href="#profile"   class="text-sm font-medium text-slate-300 hover:text-brand-accent transition-colors">概要</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-btn" class="md:hidden p-2 text-slate-300 hover:text-brand-accent transition-colors" aria-label="メニューを開く">
+            <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" style="background: rgba(8,14,26,0.97); border-top: 1px solid rgba(0,200,224,0.1);">
+        <nav class="flex flex-col px-6 py-4 gap-1">
+            <a href="#about"     class="text-base font-medium text-slate-300 hover:text-brand-accent py-3 border-b border-slate-800/60 transition-colors">私たちについて</a>
+            <a href="#services"  class="text-base font-medium text-slate-300 hover:text-brand-accent py-3 border-b border-slate-800/60 transition-colors">事業内容</a>
+            <a href="#strengths" class="text-base font-medium text-slate-300 hover:text-brand-accent py-3 border-b border-slate-800/60 transition-colors">強み・特徴</a>
+            <a href="#profile"   class="text-base font-medium text-slate-300 hover:text-brand-accent py-3 transition-colors">概要</a>
+        </nav>
+    </div>
+</header>
+
+
+<!-- ================================================================
+     HERO SECTION
+================================================================ -->
+<section class="relative min-h-screen flex items-center overflow-hidden hero-bg noise" style="padding-top: 80px;">
+
+    <!-- Glowing Orbs -->
+    <div class="orb w-[600px] h-[600px] top-[-100px] left-[-150px]"
+         style="background: radial-gradient(circle, rgba(26,58,107,0.6) 0%, transparent 70%); animation: pulse-slow 6s ease-in-out infinite;"></div>
+    <div class="orb w-[500px] h-[500px] bottom-[-80px] right-[-100px]"
+         style="background: radial-gradient(circle, rgba(0,200,224,0.15) 0%, transparent 70%); animation: pulse-slow 8s ease-in-out infinite 2s;"></div>
+    <div class="orb w-[300px] h-[300px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+         style="background: radial-gradient(circle, rgba(226,185,106,0.06) 0%, transparent 70%);"></div>
+
+    <!-- Decorative Rings -->
+    <div class="absolute top-1/2 right-[8%] -translate-y-1/2 w-[480px] h-[480px] rounded-full border border-cyan-500/8 animate-spin-slow hidden lg:block"></div>
+    <div class="absolute top-1/2 right-[8%] -translate-y-1/2 w-[360px] h-[360px] rounded-full border border-cyan-500/12 animate-spin-slow hidden lg:block" style="animation-direction: reverse; animation-duration: 18s;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-20 w-full z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+            <!-- ---- Text Content ---- -->
+            <div class="lg:col-span-7 space-y-8">
+
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-sm font-semibold tracking-wider"
+                     style="background: rgba(0,200,224,0.08); border: 1px solid rgba(0,200,224,0.2); color: #00c8e0;">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+                    </span>
+                    Business Solution Partner
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-black tracking-tight leading-[1.15] text-white">
+                    ビジネスを加速させる、<br>
+                    最適な<span class="gradient-text">「ツール」</span>を
+                </h1>
+
+                <!-- Description -->
+                <p class="text-base md:text-lg leading-relaxed max-w-xl" style="color: rgba(255,255,255,0.65);">
+                    カインドツールは、企画・営業支援・人材プロデュース・マッチング支援を通じて、企業や個人の可能性を最大化し、次の成長ステージへと導く最適なパートナーです。
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#services"
+                       class="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-white text-sm shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all duration-200"
+                       style="background: linear-gradient(135deg, #1a3a6b 0%, #00c8e0 100%);">
+                        事業内容を見る
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#about"
+                       class="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold text-sm hover:-translate-y-0.5 transition-all duration-200"
+                       style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.8);">
+                        カインドツールについて
+                    </a>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="flex flex-wrap gap-8 pt-4 border-t" style="border-color: rgba(255,255,255,0.07);">
+                    <div>
+                        <p class="text-2xl font-black text-white">5<span class="text-brand-accent">+</span></p>
+                        <p class="text-xs mt-0.5" style="color: rgba(255,255,255,0.45);">コア事業領域</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-black text-white">360°<span class="text-brand-accent"></span></p>
+                        <p class="text-xs mt-0.5" style="color: rgba(255,255,255,0.45);">トータルサポート</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-black text-white">Real<span class="text-brand-accent">.</span></p>
+                        <p class="text-xs mt-0.5" style="color: rgba(255,255,255,0.45);">現場コミット型</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ---- Visual Card ---- -->
+            <div class="lg:col-span-5 flex justify-center animate-float">
+                <div class="relative w-full max-w-[380px]">
+
+                    <!-- Glow behind card -->
+                    <div class="absolute inset-0 rounded-3xl blur-2xl opacity-30"
+                         style="background: linear-gradient(135deg, #1a3a6b, #00c8e0);"></div>
+
+                    <!-- Card -->
+                    <div class="relative rounded-3xl p-7 overflow-hidden"
+                         style="background: rgba(13,31,60,0.85); border: 1px solid rgba(0,200,224,0.18); backdrop-filter: blur(20px);">
+
+                        <!-- Card header -->
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-2">
+                                <div class="w-9 h-9 rounded-lg flex items-center justify-center"
+                                     style="background: rgba(0,200,224,0.15); border: 1px solid rgba(0,200,224,0.25);">
+                                    <i data-lucide="trending-up" class="w-4 h-4 text-brand-accent"></i>
+                                </div>
+                                <span class="text-sm font-bold text-white">Performance</span>
+                            </div>
+                            <span class="text-[10px] font-semibold tracking-wider px-2.5 py-1 rounded-full"
+                                  style="background: rgba(226,185,106,0.12); color: #e2b96a; border: 1px solid rgba(226,185,106,0.2);">LIVE</span>
+                        </div>
+
+                        <!-- Headline in card -->
+                        <div class="mb-5">
+                            <div class="w-8 h-0.5 mb-3 rounded" style="background: linear-gradient(90deg, #00c8e0, #e2b96a);"></div>
+                            <h3 class="text-xl font-black text-white leading-snug">Kind &amp; Power</h3>
+                            <p class="text-xs mt-2 leading-relaxed" style="color: rgba(255,255,255,0.5);">
+                                「親切(Kind)」でありながら、確実な成果を導き出す「道具(Tool)」として。持続可能な成功環境を提供します。
+                            </p>
+                        </div>
+
+                        <!-- Progress Bars -->
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span style="color: rgba(255,255,255,0.55);">インフルエンサー育成</span>
+                                    <span class="font-semibold text-brand-accent">140%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.07);">
+                                    <div class="bar-animated h-full rounded-full" style="--bar-w: 85%; background: linear-gradient(90deg, #1a3a6b, #00c8e0);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span style="color: rgba(255,255,255,0.55);">イベントプロモーション</span>
+                                    <span class="font-semibold text-brand-accent">92%</span>
+                                </div>
+                                <div class="h-1.5 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.07);">
+                                    <div class="bar-animated h-full rounded-full" style="--bar-w: 92%; background: linear-gradient(90deg, #1a3a6b, #00c8e0);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span style="color: rgba(255,255,255,0.55);">案件マッチング</span>
+                                    <span class="font-semibold text-brand-accent">Active</span>
+                                </div>
+                                <div class="h-1.5 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.07);">
+                                    <div class="bar-animated h-full rounded-full" style="--bar-w: 78%; background: linear-gradient(90deg, #1a3a6b, #00c8e0);"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card footer -->
+                        <div class="flex items-center justify-between pt-4" style="border-top: 1px solid rgba(255,255,255,0.07);">
+                            <div class="flex -space-x-2">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white border-2 border-brand-dark"
+                                     style="background: linear-gradient(135deg, #1a3a6b, #00c8e0);">A</div>
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white border-2 border-brand-dark"
+                                     style="background: linear-gradient(135deg, #00c8e0, #e2b96a);">B</div>
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white border-2 border-brand-dark"
+                                     style="background: rgba(255,255,255,0.1);">+</div>
+                            </div>
+                            <span class="text-xs" style="color: rgba(255,255,255,0.4);">多くのパートナーと成長中</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bottom Wave -->
+    <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-16 md:h-20" style="fill: #f4f7fc;">
+            <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/>
+        </svg>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     ABOUT SECTION
+================================================================ -->
+<section id="about" class="py-24 md:py-32" style="background: #f4f7fc;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+            <!-- Left: Statement -->
+            <div class="lg:col-span-5 space-y-7 fade-in">
+                <p class="text-xs font-bold tracking-[0.25em] uppercase" style="color: #00c8e0;">About Kind Tool</p>
+                <h2 class="text-3xl md:text-4xl font-black tracking-tight leading-tight text-brand-dark">
+                    お客様のビジネスの<br>ポテンシャルを解放する。
+                </h2>
+                <div class="w-14 h-1 rounded-full" style="background: linear-gradient(90deg, #1a3a6b, #00c8e0);"></div>
+                <p class="leading-relaxed text-brand-muted text-[0.9375rem]">
+                    変化の激しい現代のビジネス環境において、何が最適解であるかを見極めるのは容易ではありません。「カインドツール」は、その名の通り、優しく、そして頼りになる最強の道具（ツール）として、あなたのビジネスに寄り添います。
+                </p>
+                <p class="leading-relaxed text-brand-muted text-[0.9375rem]">
+                    私たちは、企画から実稼働、プロデュース、さらには案件マッチングまで、幅広い領域で一貫した営業支援を行います。単なるアドバイザーではなく、現場で共に汗を流す実行型パートナーです。
+                </p>
+            </div>
+
+            <!-- Right: Philosophy Cards -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 fade-in" style="transition-delay: 150ms;">
+
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-7 border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group" style="border-color: #e8edf5;">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 transition-colors group-hover:scale-110 duration-300"
+                         style="background: rgba(26,58,107,0.07); color: #1a3a6b;">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-bold mb-2.5 text-brand-dark">多角的アプローチ</h3>
+                    <p class="text-sm leading-relaxed text-brand-muted">
+                        広告、イベント、タレント、不動産、副業支援など、多角的な知見を融合させ、他にはない相乗効果を生み出します。
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-7 border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group" style="border-color: #e8edf5;">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 transition-colors group-hover:scale-110 duration-300"
+                         style="background: rgba(0,200,224,0.07); color: #00a8be;">
+                        <i data-lucide="handshake" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-bold mb-2.5 text-brand-dark">徹底した並走型支援</h3>
+                    <p class="text-sm leading-relaxed text-brand-muted">
+                        契約して終わりではなく、現場のイベント稼働から案件管理まで、泥臭く結果を追い求める実行力が強みです。
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-7 border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group" style="border-color: #e8edf5;">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 transition-colors group-hover:scale-110 duration-300"
+                         style="background: rgba(99,102,241,0.07); color: #6366f1;">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-bold mb-2.5 text-brand-dark">人との繋がりを重視</h3>
+                    <p class="text-sm leading-relaxed text-brand-muted">
+                        インフルエンサーの育成や、副業人材のマッチング支援を通じ、最適な人と組織の架け橋を構築します。
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-7 border hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group" style="border-color: #e8edf5;">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 transition-colors group-hover:scale-110 duration-300"
+                         style="background: rgba(226,185,106,0.1); color: #c49a3a;">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-bold mb-2.5 text-brand-dark">スピードと柔軟性</h3>
+                    <p class="text-sm leading-relaxed text-brand-muted">
+                        個人事業主ならではの迅速な意思決定と、案件ごとの柔軟なチームビルディングでスピーディに対応します。
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     SERVICES SECTION
+================================================================ -->
+<section id="services" class="py-24 md:py-32 relative overflow-hidden" style="background: #ffffff;">
+
+    <!-- Subtle background accent -->
+    <div class="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full opacity-[0.03]"
+             style="background: radial-gradient(circle, #00c8e0, transparent 70%);"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 z-10">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+            <p class="text-xs font-bold tracking-[0.25em] uppercase mb-3" style="color: #00c8e0;">Our Services</p>
+            <h2 class="text-3xl md:text-4xl font-black tracking-tight text-brand-dark mb-4">価値創造のための5つのコア事業</h2>
+            <p class="text-brand-muted leading-relaxed">
+                カインドツールは、セールスプロモーションから人材育成、マッチングまで、<br>多岐にわたる事業展開でお客様のビジネスニーズにトータルに応えます。
+            </p>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Service Card 1 -->
+            <div class="service-card bg-brand-light rounded-2xl p-8 border group flex flex-col fade-in" style="border-color: #e8edf5; transition-delay: 0ms;">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110"
+                     style="background: rgba(26,58,107,0.08); color: #1a3a6b;">
+                    <i data-lucide="megaphone" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-3 text-brand-dark">広告・販売促進の企画・営業支援</h3>
+                <p class="text-sm leading-relaxed text-brand-muted flex-1">
+                    最適なアプローチ方法の策定から、実践的な営業戦略の実行まで一気通貫。お客様の商材やサービスの魅力を引き出し、市場へ効果的に訴求するための企画および営業フェーズの支援を行います。
+                </p>
+                <div class="mt-7 pt-5 flex items-center gap-2 text-xs font-bold tracking-wider" style="border-top: 1px solid rgba(0,0,0,0.06); color: #00c8e0;">
+                    PROMOTION &amp; SALES SUPPORT
+                    <!--
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                    -->
+                </div>
+            </div>
+
+            <!-- Service Card 2 -->
+            <div class="service-card bg-brand-light rounded-2xl p-8 border group flex flex-col fade-in" style="border-color: #e8edf5; transition-delay: 80ms;">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110"
+                     style="background: rgba(26,58,107,0.08); color: #1a3a6b;">
+                    <i data-lucide="store" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-3 text-brand-dark">通信業界向けイベント業務委託</h3>
+                <p class="text-sm leading-relaxed text-brand-muted flex-1">
+                    通信キャリアのイベンター、大手量販店、ショッピングモール、ショップ店頭での稼働業務を委託にて請け負います。豊富な実績と高いスキルを持つメンバーが、現場での獲得効率向上に直接寄与します。
+                </p>
+                <div class="mt-7 pt-5 flex items-center gap-2 text-xs font-bold tracking-wider" style="border-top: 1px solid rgba(0,0,0,0.06); color: #00c8e0;">
+                    COMMUNICATION EVENTS
+                    <!--
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                    -->
+                </div>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="service-card bg-brand-light rounded-2xl p-8 border group flex flex-col fade-in" style="border-color: #e8edf5; transition-delay: 160ms;">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110"
+                     style="background: rgba(26,58,107,0.08); color: #1a3a6b;">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-3 text-brand-dark">タレント・インフルエンサー育成</h3>
+                <p class="text-sm leading-relaxed text-brand-muted flex-1">
+                    個人の影響力を育てるマネジメントおよびプロデュース事業。タレントやインフルエンサーの育成をはじめ、企業のプロモーション活動へのキャスティング、効果的なSNS広告の企画運営を担当します。
+                </p>
+                <div class="mt-7 pt-5 flex items-center gap-2 text-xs font-bold tracking-wider" style="border-top: 1px solid rgba(0,0,0,0.06); color: #00c8e0;">
+                    TALENT &amp; INFLUENCER
+                    <!--
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                    -->
+                </div>
+            </div>
+
+            <!-- Service Card 4 -->
+            <div class="service-card bg-brand-light rounded-2xl p-8 border group flex flex-col fade-in" style="border-color: #e8edf5; transition-delay: 240ms;">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110"
+                     style="background: rgba(26,58,107,0.08); color: #1a3a6b;">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-3 text-brand-dark">不動産広告・営業支援業務</h3>
+                <p class="text-sm leading-relaxed text-brand-muted flex-1">
+                    不動産業界に特化した、広告・販売促進および営業プロセスの効率化支援を行います。契約手続き以外の、集客施策からファーストアプローチ、営業アポイント創出などの実働を強力にサポートします。
+                </p>
+                <div class="mt-7 pt-5 flex items-center gap-2 text-xs font-bold tracking-wider" style="border-top: 1px solid rgba(0,0,0,0.06); color: #00c8e0;">
+                    REAL ESTATE SUPPORT
+                    <!--
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                    -->
+                </div>
+            </div>
+
+            <!-- Service Card 5 -->
+            <div class="service-card bg-brand-light rounded-2xl p-8 border group flex flex-col fade-in" style="border-color: #e8edf5; transition-delay: 320ms;">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110"
+                     style="background: rgba(26,58,107,0.08); color: #1a3a6b;">
+                    <i data-lucide="link" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-3 text-brand-dark">副業・業務委託マッチング支援</h3>
+                <p class="text-sm leading-relaxed text-brand-muted flex-1">
+                    スキルを活かしたい個人と、労働力や専門性を求める企業を結びつける情報提供とマッチングを支援。確実な案件紹介、高額SNS案件の斡旋など、両者にとって最もメリットの大きいマッチングを実現します。
+                </p>
+                <div class="mt-7 pt-5 flex items-center gap-2 text-xs font-bold tracking-wider" style="border-top: 1px solid rgba(0,0,0,0.06); color: #00c8e0;">
+                    MATCHING &amp; OPPORTUNITIES
+                    <!--
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                    -->
+                </div>
+            </div>
+
+            <!-- And More Card -->
+            <div class="rounded-2xl p-8 flex flex-col justify-center items-center text-center fade-in" style="border: 2px dashed #d1dae8; background: rgba(244,247,252,0.5); transition-delay: 400ms;">
+                <div class="w-14 h-14 rounded-full flex items-center justify-center mb-5"
+                     style="background: rgba(26,58,107,0.05); color: #1a3a6b;">
+                    <i data-lucide="plus" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-base font-bold mb-2 text-brand-dark">And More...</h3>
+                <p class="text-xs leading-relaxed text-brand-muted max-w-[220px]">
+                    既存の枠組みにとらわれることなく、お客様の新たなビジネス展開に伴うサポート業務を幅広くプロデュース可能です。まずはご相談ください。
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     STRENGTHS SECTION
+================================================================ -->
+<section id="strengths" class="py-24 md:py-32 relative overflow-hidden" style="background: #080e1a;">
+
+    <!-- Background Orbs -->
+    <div class="orb w-[700px] h-[700px] top-[-200px] right-[-200px]"
+         style="background: radial-gradient(circle, rgba(26,58,107,0.5) 0%, transparent 70%);"></div>
+    <div class="orb w-[400px] h-[400px] bottom-[-100px] left-[-100px]"
+         style="background: radial-gradient(circle, rgba(0,200,224,0.1) 0%, transparent 70%);"></div>
+
+    <!-- Grid lines -->
+    <div class="absolute inset-0 hero-bg opacity-40 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+            <!-- Left Content -->
+            <div class="lg:col-span-6 space-y-8 fade-in">
+                <p class="text-xs font-bold tracking-[0.25em] uppercase" style="color: #00c8e0;">Business Strengths</p>
+                <h2 class="text-3xl md:text-5xl font-black tracking-tight leading-tight text-white">
+                    多種多様な案件領域と<br>柔軟な稼働体制
+                </h2>
+                <p class="leading-relaxed text-[0.9375rem]" style="color: rgba(255,255,255,0.6);">
+                    カインドツールの最大の強みは、営業支援・プロモーション企画の枠にとどまらない「圧倒的なカバー領域の広さ」です。副業の斡旋、SNSでの高額クリエイティブ案件、本格的な営業代行、さらには通信・イベント領域の業務委託など、多彩なリソースとノウハウを結集し、事業のスケールアップを後押しします。
+                </p>
+
+                <!-- Strength Items -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+
+                    <div class="strength-item flex gap-4 p-4 rounded-xl" style="border: 1px solid rgba(0,200,224,0.1);">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center"
+                             style="background: rgba(0,200,224,0.12); color: #00c8e0;">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white mb-1">SNS高額案件の取扱い</h4>
+                            <p class="text-xs" style="color: rgba(255,255,255,0.45);">影響力を最大化し、高収益案件をマッチング。</p>
+                        </div>
+                    </div>
+
+                    <div class="strength-item flex gap-4 p-4 rounded-xl" style="border: 1px solid rgba(0,200,224,0.1);">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center"
+                             style="background: rgba(0,200,224,0.12); color: #00c8e0;">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white mb-1">実践的な営業代行</h4>
+                            <p class="text-xs" style="color: rgba(255,255,255,0.45);">アプローチから商談構築まで現場にコミット。</p>
+                        </div>
+                    </div>
+
+                    <div class="strength-item flex gap-4 p-4 rounded-xl" style="border: 1px solid rgba(0,200,224,0.1);">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center"
+                             style="background: rgba(0,200,224,0.12); color: #00c8e0;">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white mb-1">副業人材のポテンシャル活用</h4>
+                            <p class="text-xs" style="color: rgba(255,255,255,0.45);">多様な職種のスペシャリストと並走可能。</p>
+                        </div>
+                    </div>
+
+                    <div class="strength-item flex gap-4 p-4 rounded-xl" style="border: 1px solid rgba(0,200,224,0.1);">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center"
+                             style="background: rgba(0,200,224,0.12); color: #00c8e0;">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-white mb-1">イベント委託の最適化</h4>
+                            <p class="text-xs" style="color: rgba(255,255,255,0.45);">ショップやモールなど各地での高い稼働品質。</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right Visual: Dashboard Mockup -->
+            <div class="lg:col-span-6 flex justify-center fade-in animate-float-slow" style="transition-delay: 200ms;">
+                <div class="relative w-full max-w-[420px]">
+
+                    <!-- Glow -->
+                    <div class="absolute inset-0 rounded-3xl blur-2xl opacity-20"
+                         style="background: linear-gradient(135deg, #00c8e0, #1a3a6b);"></div>
+
+                    <!-- Mockup Window -->
+                    <div class="relative rounded-3xl overflow-hidden"
+                         style="background: rgba(13,31,60,0.9); border: 1px solid rgba(0,200,224,0.2); backdrop-filter: blur(20px);">
+
+                        <!-- Window Chrome -->
+                        <div class="flex items-center justify-between px-5 py-3.5" style="border-bottom: 1px solid rgba(0,200,224,0.1); background: rgba(0,0,0,0.2);">
+                            <div class="flex gap-1.5">
+                                <div class="w-3 h-3 rounded-full bg-red-500/70"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/70"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/70"></div>
+                            </div>
+                            <span class="text-[10px] font-mono" style="color: rgba(0,200,224,0.5);">kind-tool-ecosystem.io</span>
+                            <div class="w-12"></div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-7 space-y-6">
+
+                            <!-- Mini Header -->
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold" style="color: rgba(255,255,255,0.4);">OVERVIEW</p>
+                                    <p class="text-lg font-black text-white mt-0.5">Business Dashboard</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs" style="color: rgba(255,255,255,0.4);">2026 Q2</p>
+                                    <p class="text-sm font-bold" style="color: #00c8e0;">Active</p>
+                                </div>
+                            </div>
+
+                            <!-- Bars -->
+                            <div class="space-y-5">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-2">
+                                        <span style="color: rgba(255,255,255,0.6);">インフルエンサー育成</span>
+                                        <span class="font-bold" style="color: #00c8e0;">140% Growth</span>
+                                    </div>
+                                    <div class="h-2 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.06);">
+                                        <div class="bar-animated h-full rounded-full" style="--bar-w: 85%; background: linear-gradient(90deg, #1a3a6b, #00c8e0);"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-2">
+                                        <span style="color: rgba(255,255,255,0.6);">イベントプロモーション</span>
+                                        <span class="font-bold" style="color: #00c8e0;">92% Engagement</span>
+                                    </div>
+                                    <div class="h-2 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.06);">
+                                        <div class="bar-animated h-full rounded-full" style="--bar-w: 92%; background: linear-gradient(90deg, #1a3a6b, #00c8e0);"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-2">
+                                        <span style="color: rgba(255,255,255,0.6);">案件マッチング数</span>
+                                        <span class="font-bold" style="color: #e2b96a;">Active Support</span>
+                                    </div>
+                                    <div class="h-2 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.06);">
+                                        <div class="bar-animated h-full rounded-full" style="--bar-w: 78%; background: linear-gradient(90deg, #c49a3a, #e2b96a);"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer -->
+                            <div class="flex items-center justify-between pt-4" style="border-top: 1px solid rgba(255,255,255,0.06);">
+                                <span class="text-xs" style="color: rgba(255,255,255,0.35);">多様なビジネスフィールドの相乗効果</span>
+                                <div class="flex gap-1">
+                                    <i data-lucide="star" class="w-3.5 h-3.5" style="color: #e2b96a; fill: rgba(226,185,106,0.3);"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5" style="color: #e2b96a; fill: rgba(226,185,106,0.3);"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5" style="color: #e2b96a; fill: rgba(226,185,106,0.3);"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5" style="color: #e2b96a; fill: rgba(226,185,106,0.3);"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5" style="color: #e2b96a; fill: rgba(226,185,106,0.3);"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     PROFILE SECTION
+================================================================ -->
+<section id="profile" class="py-24 md:py-32" style="background: #f4f7fc;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Header -->
+            <div class="text-center mb-14 fade-in">
+                <p class="text-xs font-bold tracking-[0.25em] uppercase mb-3" style="color: #00c8e0;">Profile</p>
+                <h2 class="text-3xl md:text-4xl font-black tracking-tight text-brand-dark">事業者概要</h2>
+                <div class="w-12 h-1 rounded-full mx-auto mt-4" style="background: linear-gradient(90deg, #1a3a6b, #00c8e0);"></div>
+            </div>
+
+            <!-- Info Table Card -->
+            <div class="bg-white rounded-3xl overflow-hidden shadow-sm border fade-in" style="border-color: #e8edf5;">
+                <dl>
+
+                    <div class="profile-row grid grid-cols-1 sm:grid-cols-3 gap-4 px-8 py-6 border-b" style="border-color: #f0f4f9;">
+                        <dt class="flex items-center gap-2 text-sm font-semibold text-brand-dark">
+                            <i data-lucide="building" class="w-4 h-4 text-brand-muted flex-shrink-0"></i>
+                            屋号
+                        </dt>
+                        <dd class="sm:col-span-2 text-sm text-brand-muted">
+                            <span class="text-lg font-black text-brand-dark">カインドツール</span>
+                            <span class="ml-2 text-xs font-semibold tracking-wider" style="color: #00c8e0;">(Kind Tool)</span>
+                        </dd>
+                    </div>
+
+                    <div class="profile-row grid grid-cols-1 sm:grid-cols-3 gap-4 px-8 py-6 border-b" style="border-color: #f0f4f9;">
+                        <dt class="flex items-center gap-2 text-sm font-semibold text-brand-dark">
+                            <i data-lucide="user" class="w-4 h-4 text-brand-muted flex-shrink-0"></i>
+                            代表者
+                        </dt>
+                        <dd class="sm:col-span-2 text-sm font-semibold text-brand-dark">
+                            佐藤 優大 <span class="font-normal text-brand-muted">(Yudai Sato)</span>
+                        </dd>
+                    </div>
+
+                    <div class="profile-row grid grid-cols-1 sm:grid-cols-3 gap-4 px-8 py-6 border-b" style="border-color: #f0f4f9;">
+                        <dt class="flex items-center gap-2 text-sm font-semibold text-brand-dark">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-muted flex-shrink-0"></i>
+                            所在地
+                        </dt>
+                        <dd class="sm:col-span-2 text-sm text-brand-muted">
+                            〒189-0014 東京都東村山市本町
+                        </dd>
+                    </div>
+
+                    <div class="profile-row grid grid-cols-1 sm:grid-cols-3 gap-4 px-8 py-6" style="">
+                        <dt class="flex items-start gap-2 text-sm font-semibold text-brand-dark pt-0.5">
+                            <i data-lucide="briefcase" class="w-4 h-4 text-brand-muted flex-shrink-0 mt-0.5"></i>
+                            事業内容
+                        </dt>
+                        <dd class="sm:col-span-2 text-sm text-brand-muted space-y-2.5 leading-relaxed">
+                            <p class="flex gap-2"><span style="color: #00c8e0; flex-shrink:0;">—</span>広告・販売促進に関する企画、運営および営業支援業務</p>
+                            <p class="flex gap-2"><span style="color: #00c8e0; flex-shrink:0;">—</span>通信業界のイベンター、量販店、モール、ショップでの稼働の業務委託</p>
+                            <p class="flex gap-2"><span style="color: #00c8e0; flex-shrink:0;">—</span>タレントおよびインフルエンサーの育成、マネジメント、プロデュース並びに広告・販売促進に関する業務</p>
+                            <p class="flex gap-2"><span style="color: #00c8e0; flex-shrink:0;">—</span>不動産に関する広告、販売促進および営業支援業務（契約以外の業務）</p>
+                            <p class="flex gap-2"><span style="color: #00c8e0; flex-shrink:0;">—</span>副業および業務委託案件に関する情報提供およびマッチング支援業務</p>
+                            <div class="mt-3 p-3.5 rounded-xl text-xs leading-relaxed" style="background: #f4f7fc; border: 1px solid #e8edf5; color: #8898b0;">
+                                ※上記の事業を含む、副業、SNS高額案件、営業代行・他案件の業務委託などを幅広く取り扱っております。
+                            </div>
+                        </dd>
+                    </div>
+
+                </dl>
+            </div>
+
+            <!-- Message Banner -->
+            <div class="mt-12 rounded-3xl p-10 text-center text-white overflow-hidden relative fade-in"
+                 style="background: linear-gradient(135deg, #080e1a 0%, #0d1f3c 50%, #0a2a4a 100%);">
+
+                <!-- Decorative elements -->
+                <div class="absolute top-0 right-0 w-64 h-64 rounded-full opacity-10 pointer-events-none"
+                     style="background: radial-gradient(circle, #00c8e0, transparent 70%); transform: translate(30%, -30%);"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 rounded-full opacity-10 pointer-events-none"
+                     style="background: radial-gradient(circle, #e2b96a, transparent 70%); transform: translate(-30%, 30%);"></div>
+
+                <div class="relative z-10">
+                    <p class="text-xs font-bold tracking-[0.25em] uppercase mb-3" style="color: #00c8e0;">PARTNERSHIP FOR GROWTH</p>
+                    <h3 class="text-xl md:text-2xl font-black mb-4 leading-snug">
+                        最適なソリューションで、<br class="sm:hidden">あらゆる課題を力強く突破する。
+                    </h3>
+                    <p class="text-sm leading-relaxed max-w-xl mx-auto" style="color: rgba(255,255,255,0.6);">
+                        カインドツールは、常に丁寧で親切なサービス提供を第一とし、卓越した実行力を持って、個人事業主様から大企業様まで、あらゆるステークホルダーの発展を後押ししていきます。
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer style="background: #04080f; border-top: 1px solid rgba(0,200,224,0.08);">
+    <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center text-white"
+                 style="background: linear-gradient(135deg, #1a3a6b, #00c8e0);">
+                <i data-lucide="wrench" class="w-4 h-4"></i>
+            </div>
+            <div class="leading-none">
+                <span class="block text-base font-bold tracking-wider text-white">カインドツール</span>
+                <span class="block text-[8px] tracking-[0.2em] uppercase mt-0.5" style="color: rgba(0,200,224,0.5);">Kind Tool</span>
+            </div>
+        </div>
+
+        <!-- Nav Links -->
+        <nav class="flex flex-wrap justify-center gap-6">
+            <a href="#about"     class="text-xs text-slate-500 hover:text-brand-accent transition-colors">私たちについて</a>
+            <a href="#services"  class="text-xs text-slate-500 hover:text-brand-accent transition-colors">事業内容</a>
+            <a href="#strengths" class="text-xs text-slate-500 hover:text-brand-accent transition-colors">強み・特徴</a>
+            <a href="#profile"   class="text-xs text-slate-500 hover:text-brand-accent transition-colors">概要</a>
+        </nav>
+
+        <!-- Copyright -->
+        <p class="text-xs" style="color: rgba(255,255,255,0.2);">
+            &copy; 2026 カインドツール (Kind Tool). All rights reserved.
+        </p>
+    </div>
+</footer>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+    // ---- Initialize Lucide Icons ----
+    lucide.createIcons();
+
+    // ---- Header: Scroll Effect ----
+    const header = document.getElementById('main-header');
+    function updateHeader() {
+        if (window.scrollY > 60) {
+            header.style.background = 'rgba(8,14,26,0.95)';
+            header.style.borderBottomColor = 'rgba(0,200,224,0.1)';
+            header.style.backdropFilter = 'blur(20px)';
+            header.style.boxShadow = '0 4px 24px rgba(0,0,0,0.4)';
+        } else {
+            header.style.background = 'rgba(8,14,26,0)';
+            header.style.borderBottomColor = 'transparent';
+            header.style.backdropFilter = 'none';
+            header.style.boxShadow = 'none';
+        }
+    }
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+
+    // ---- Mobile Menu Toggle ----
+    const menuBtn  = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    let menuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+        menuOpen = !menuOpen;
+        mobileMenu.classList.toggle('open', menuOpen);
+        menuIcon.setAttribute('data-lucide', menuOpen ? 'x' : 'menu');
+        lucide.createIcons();
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            menuOpen = false;
+            mobileMenu.classList.remove('open');
+            menuIcon.setAttribute('data-lucide', 'menu');
+            lucide.createIcons();
+        });
+    });
+
+    // ---- Scroll Fade-In ----
+    const faders = document.querySelectorAll('.fade-in');
+    const fadeObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    faders.forEach(el => fadeObserver.observe(el));
+
+    // ---- Animated Progress Bars ----
+    const bars = document.querySelectorAll('.bar-animated');
+    const barObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('bar-visible');
+            obs.unobserve(entry.target);
+        });
+    }, { threshold: 0.3 });
+
+    bars.forEach(bar => barObserver.observe(bar));
+</script>
+
+</body>
+</html>
